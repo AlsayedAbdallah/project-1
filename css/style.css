@@ -1,0 +1,764 @@
+/* ===== GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    min-width: 1100px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(14, 43, 66, 0.95);
+    z-index: 10;
+}
+
+.header-container {
+    width: 92%;
+}
+
+.logo {
+    float: left;
+    line-height: 70px;
+    font-size: 24px;
+    color: #fff;
+}
+
+.logo i {
+    color: #f4a261;
+}
+
+.search-box {
+    float: left;
+    position: relative;
+    margin: 19px 0 0 20px;
+}
+
+.search-box input {
+    width: 170px;
+    height: 32px;
+    border: 0;
+    border-radius: 20px;
+    padding: 0 35px 0 15px;
+}
+
+.search-box i {
+    position: absolute;
+    top: 9px;
+    right: 13px;
+    color: #f4a261;
+}
+
+.navbar {
+    float: right;
+}
+
+.header-links li {
+    float: left;
+    position: relative;
+    margin-left: 18px;
+    line-height: 70px;
+}
+
+.header-links a {
+    position: relative;
+    display: inline-block;
+    line-height: 24px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.header-links a:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #f4a261;
+    transition: 0.4s;
+}
+
+.header-links a:hover:after {
+    width: 100%;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 170px;
+    padding: 8px 0;
+    background-color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.dropdown:hover .dropdown-menu {
+    visibility: visible;
+    opacity: 1;
+}
+
+.header-links .dropdown-menu li {
+    float: none;
+    margin: 0;
+    line-height: 36px;
+}
+
+.header-links .dropdown-menu a {
+    color: #263746;
+}
+
+/* ===== HERO ===== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background-image: url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600");
+    background-size: cover;
+}
+
+.hero-overlay,
+.statistics-overlay,
+.testimonials-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 25, 40, 0.65);
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    padding: 15px 0 25px;
+}
+
+.hero-buttons button {
+    font-size: 17px;
+    padding: 14px 25px;
+    margin: 0 6px;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.explore-more {
+    background-color: #fff;
+    color: #263746;
+}
+
+.book-now {
+    background-color: #f4a261;
+    color: #fff;
+}
+
+.hero-buttons button:hover {
+    opacity: 0.6;
+}
+
+/* ===== SECTIONS ===== */
+.welcome-section,
+.destinations-section,
+.services-section,
+.why-section,
+.packages-section,
+.team-section,
+.blog-section {
+    padding: 80px 0;
+}
+
+.destinations-section,
+.why-section,
+.team-section {
+    background-color: #f2f5f8;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #263746;
+}
+
+.title-line {
+    width: 80px;
+    height: 4px;
+    margin: 10px auto 0;
+    background-color: #f4a261;
+    border-radius: 5px;
+}
+
+.welcome-cards,
+.destinations-grid,
+.services-grid,
+.packages-grid,
+.team-grid,
+.blog-grid,
+.why-container,
+.testimonials-container {
+    overflow: auto;
+}
+
+.welcome-card,
+.destination-card,
+.service-card,
+.package-card,
+.team-card,
+.blog-card {
+    float: left;
+    width: 30%;
+    margin: 0 1.66% 30px;
+    position: relative;
+    border-radius: 10px;
+}
+
+/* ===== CARDS ===== */
+.welcome-card,
+.service-card {
+    height: 250px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid #c9d2dc;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.service-card {
+    height: 200px;
+}
+
+.welcome-card:after,
+.service-card:after,
+.package-card:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: #263746;
+    transition: 0.5s;
+}
+
+.welcome-card:hover:after,
+.service-card:hover:after,
+.package-card:hover:after {
+    height: 100%;
+}
+
+.welcome-card i,
+.welcome-card h3,
+.welcome-card p,
+.welcome-card a,
+.service-card i,
+.service-card h3,
+.service-card p,
+.package-card h3,
+.package-card p,
+.package-card button,
+.package-price {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-card i,
+.service-card i {
+    font-size: 32px;
+    color: #f4a261;
+}
+
+.welcome-card h3,
+.service-card h3 {
+    font-size: 19px;
+    color: #263746;
+    padding: 14px 0 8px;
+}
+
+.welcome-card p,
+.service-card p {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.7;
+}
+
+.welcome-card a {
+    display: inline-block;
+    padding-top: 15px;
+    color: #e58a3c;
+}
+
+.welcome-card:hover h3,
+.welcome-card:hover p,
+.service-card:hover h3,
+.service-card:hover p {
+    color: #fff;
+}
+
+/* ===== DESTINATIONS ===== */
+.destination-card {
+    height: 210px;
+    overflow: hidden;
+}
+
+.destination-card img,
+.blog-image img,
+.team-image img,
+.why-image img {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+    transition: 0.5s;
+}
+
+.destination-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.55);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.destination-card:hover .destination-overlay {
+    visibility: visible;
+    opacity: 1;
+}
+
+.destination-card:hover img,
+.blog-card:hover img {
+    transform: scale(1.1);
+}
+
+.destination-info {
+    text-align: center;
+    color: #fff;
+    padding-top: 45px;
+}
+
+.destination-info span {
+    color: #f4a261;
+}
+
+.destination-info h3 {
+    font-size: 26px;
+    padding: 6px 0 14px;
+}
+
+.destination-icons i {
+    width: 40px;
+    height: 32px;
+    line-height: 32px;
+    margin: 0 3px;
+    background-color: #fff;
+    color: #263746;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===== WHY US ===== */
+.why-content {
+    float: left;
+    width: 50%;
+}
+
+.why-title {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.why-title .title-line {
+    margin-left: 0;
+}
+
+.why-description {
+    color: #6b7280;
+    line-height: 1.8;
+    padding-bottom: 15px;
+}
+
+.why-list li {
+    color: #444;
+    padding: 10px 0;
+}
+
+.why-list i {
+    color: #e58a3c;
+    margin-right: 8px;
+}
+
+.why-image {
+    float: right;
+    width: 42%;
+}
+
+.why-image img {
+    border-radius: 10px;
+}
+
+.image-dots {
+    text-align: center;
+    padding-top: 12px;
+}
+
+.image-dots span {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background-color: #bbb;
+}
+
+.image-dots .active-dot {
+    background-color: #f4a261;
+}
+
+/* ===== STATISTICS ===== */
+.statistics-section {
+    position: relative;
+    height: 300px;
+    background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600");
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.statistics-container {
+    position: relative;
+    overflow: auto;
+    padding-top: 85px;
+}
+
+.statistic-item {
+    float: left;
+    width: 25%;
+    text-align: center;
+    color: #fff;
+}
+
+.statistic-item i {
+    font-size: 40px;
+    color: #f4a261;
+}
+
+.statistic-item h3 {
+    font-size: 30px;
+    padding: 12px 0 4px;
+}
+
+/* ===== PACKAGES ===== */
+.package-card {
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid #c9d2dc;
+    overflow: hidden;
+}
+
+.featured-package {
+    border: 3px solid #f4a261;
+}
+
+.package-card h3 {
+    font-size: 22px;
+    color: #263746;
+    text-transform: uppercase;
+}
+
+.package-price {
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+    padding-top: 32px;
+    border: 2px solid #f4a261;
+    border-radius: 50%;
+    font-size: 32px;
+    color: #263746;
+}
+
+.package-price small {
+    display: block;
+    font-size: 12px;
+}
+
+.package-card p {
+    padding: 8px 0;
+    color: #6b7280;
+}
+
+.package-card button {
+    width: 170px;
+    height: 36px;
+    margin-top: 15px;
+    border-radius: 10px;
+    background-color: #f4a261;
+    color: #fff;
+}
+
+.package-card:hover h3,
+.package-card:hover p,
+.package-card:hover .package-price {
+    color: #fff;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-section {
+    position: relative;
+    padding: 70px 0;
+    background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600");
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.testimonials-section .container {
+    position: relative;
+}
+
+.testimonials-section .section-title h2 {
+    color: #fff;
+}
+
+.testimonial-card {
+    float: left;
+    width: 46%;
+    margin: 0 2%;
+    color: #fff;
+    line-height: 1.8;
+}
+
+.testimonial-person {
+    overflow: auto;
+    padding-bottom: 15px;
+}
+
+.testimonial-person img {
+    float: left;
+    width: 75px;
+    height: 75px;
+    margin-right: 15px;
+    border-radius: 50%;
+    border: 3px solid #f4a261;
+}
+
+.testimonial-person h3 {
+    padding-top: 12px;
+}
+
+.testimonial-person span {
+    color: #f4a261;
+    font-size: 14px;
+}
+
+/* ===== TEAM ===== */
+.team-card {
+    padding: 15px;
+    text-align: center;
+    background-color: #e3e9ee;
+    transition: 0.4s;
+}
+
+.team-image {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.team-social {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding-top: 110px;
+    background-color: rgba(0, 0, 0, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.team-social a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin: 0 3px;
+    border-radius: 50%;
+    background-color: #f4a261;
+    color: #fff;
+    text-align: center;
+}
+
+.team-social a i {
+    line-height: 40px;
+}
+
+.team-card:hover {
+    background-color: #263746;
+}
+
+.team-card:hover .team-social {
+    visibility: visible;
+    opacity: 1;
+}
+
+.team-info h3 {
+    padding: 14px 0 5px;
+    color: #263746;
+}
+
+.team-info p {
+    color: #6b7280;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.team-card:hover h3,
+.team-card:hover .team-info p {
+    color: #fff;
+}
+
+/* ===== BLOG ===== */
+.blog-card {
+    height: 460px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid #c9d2dc;
+}
+
+.blog-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.blog-social {
+    padding-top: 18px;
+    font-size: 13px;
+    color: #555;
+}
+
+.blog-social span {
+    margin: 0 8px;
+}
+
+.blog-social i {
+    color: #e58a3c;
+}
+
+.blog-info {
+    padding: 15px 20px;
+}
+
+.blog-info h3 {
+    color: #263746;
+    font-size: 18px;
+}
+
+.blog-info p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 10px 0;
+}
+
+.blog-info a {
+    color: #e58a3c;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    padding: 50px 0 25px;
+    background-color: #0e2b42;
+    text-align: center;
+    color: #fff;
+}
+
+.footer-logo {
+    font-size: 30px;
+    padding-bottom: 12px;
+}
+
+.footer-logo i {
+    color: #f4a261;
+}
+
+.footer-social {
+    padding: 25px 0;
+}
+
+.footer-social a {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background-color: #f4a261;
+    color: #fff;
+    font-size: 20px;
+    text-align: center;
+    vertical-align: middle;
+    transition: 0.4s;
+}
+
+.footer-social a i {
+    line-height: 48px;
+}
+
+.footer-social a:hover {
+    background-color: #fff;
+    color: #263746;
+}
+
+.copyright {
+    font-size: 12px;
+    color: #bbb;
+}
